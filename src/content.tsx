@@ -110,6 +110,9 @@ export interface Project {
   highlights: string[];
   tags: string[];
   url?: string;
+  artIcon?: string;
+  artTitle?: string;
+  artSubtitle?: string;
 }
 // Add future projects here; the React portfolio panel renders the collection automatically.
 export const projects: Project[] = [
@@ -125,6 +128,60 @@ export const projects: Project[] = [
       "Real-time chat and voice assistance, Twilio/ElevenLabs SMS and call fallback, VAPID push notifications, and Docker/GitHub Actions pipelines with Railway deployment.",
     ],
     tags: ["React", "FastAPI", "Python", "PostgreSQL", "RAG", "IoT"],
+    artIcon: "♧",
+    artTitle: "AGRI / ASSIST",
+    artSubtitle: "GROWING BETTER WITH INTELLIGENCE",
+  },
+  {
+    title: "pptPush",
+    category: "FULL STACK · DISTRIBUTED SYSTEMS · VCS",
+    description:
+      "Git for presentations. A purpose-built, domain-specific version control system and visual collaboration platform engineered specifically for PowerPoint decks.",
+    highlights: [
+      "Custom PostgreSQL version control engine (no Git dependencies) featuring commit DAGs, immutable snapshot trees, zero-copy branch materialization, and two-parent merge commits.",
+      "Deep OOXML semantic diff engine that normalizes EMU coordinates, shapes, typography, tables, and charts with an interactive visual side-by-side slide diff overlay.",
+      "Automated Best Common Ancestor (BCA) DAG detection, three-way merge engine, and interactive visual conflict resolution workspace with surgical OOXML package synthesis.",
+      "Distributed microservices topology: NestJS 11 REST/Socket.IO API, Next.js 15 web client, Python FastAPI OOXML processor, sandboxed Linux renderer (Landlock/LibreOffice), and Redis BullMQ queues with Transactional Outbox.",
+    ],
+    tags: ["Next.js", "NestJS", "FastAPI", "PostgreSQL", "BullMQ", "Socket.IO", "Python"],
+    url: "https://github.com/iyyneswaran/PPT_Push",
+    artIcon: "⎇",
+    artTitle: "PPT / PUSH",
+    artSubtitle: "VERSION CONTROL FOR PRESENTATIONS",
+  },
+  {
+    title: "Atopsy",
+    category: "FULL STACK · FORENSIC AI · DECISION SUPPORT",
+    description:
+      "Forensic intelligence for medico-legal investigations. An evidence-grounded decision-support platform transforming fragmented autopsy records, FIRs, and toxicology reports into correlated timelines, anomaly detection, and time-of-death calculus.",
+    highlights: [
+      "8-layer forensic pipeline orchestrating local Tesseract OCR, medico-legal regex/NLP extraction, 9-stage clinical normalization (ICD-11 & SNOMED-CT), and multi-document correlation graphs.",
+      "Allen's Interval Algebra for chronological event sequencing alongside multi-signal Post-Mortem Interval (PMI) algorithms (Algor, Rigor, Livor, Gastric) with environmental coefficient corrections.",
+      "Automated anomaly and contradiction detection auditing cross-document factual conflicts, anatomical impossibilities, and missing mandatory protocol observations.",
+      "Zero-cloud tri-service architecture combining a React 19 SPA, Express 5 / Prisma 7 gateway, FastAPI / SQLAlchemy analytical engine, and dual-cryptographic evidence vault (SHA-256 & MD5).",
+    ],
+    tags: ["React", "FastAPI", "Express.js", "PostgreSQL", "Tesseract OCR", "Python", "Prisma"],
+    url: "https://github.com/iyyneswaran/Atopsy_frontend",
+    artIcon: "⌕",
+    artTitle: "ATOPSY / FORENSICS",
+    artSubtitle: "MEDICO-LEGAL INVESTIGATION INTELLIGENCE",
+  },
+  {
+    title: "Playzer",
+    category: "FULL STACK · REAL-TIME · WEBSOCKETS",
+    description:
+      "Real-time sports broadcasting at scale. A high-concurrency hybrid platform pairing an Express 5 and Drizzle ORM REST API with targeted WebSocket pub/sub streams and Arcjet bot shielding.",
+    highlights: [
+      "Hybrid REST & WebSocket architecture separating standard CRUD fixture workflows from high-throughput live commentary and scoreboard event distribution.",
+      "In-memory topic-based pub/sub engine with 30-second ping/pong heartbeat, automatic zombie connection pruning, and targeted subscriber channels by match ID.",
+      "Dynamic lifecycle status reconciliation calculating real-time match stages (scheduled, live, finished) on read operations without polling or redundant database write triggers.",
+      "Multi-tier security powered by Arcjet sliding-window rate limiters and bot shields across both HTTP routes and WebSocket upgrade handshakes, paired with Zod validation.",
+    ],
+    tags: ["Node.js", "Express.js", "WebSockets", "Drizzle ORM", "PostgreSQL", "Arcjet", "Zod"],
+    url: "https://github.com/iyyneswaran/playzer",
+    artIcon: "▶",
+    artTitle: "PLAYZER / LIVE",
+    artSubtitle: "REAL-TIME BROADCAST ENGINE",
   },
 ];
 function Tags({ items }: { items: string[] }) {
@@ -198,9 +255,9 @@ export function PortfolioContent({ id }: { id: DestinationId }) {
         {projects.map((p) => (
           <article className="project-card" key={p.title}>
             <div className="project-art">
-              <span className="pixel-sprout">♧</span>
-              <strong>AGRI / ASSIST</strong>
-              <small>GROWING BETTER WITH INTELLIGENCE</small>
+              <span className="pixel-sprout">{p.artIcon ?? "♧"}</span>
+              <strong>{p.artTitle ?? p.title.toUpperCase()}</strong>
+              <small>{p.artSubtitle ?? p.category}</small>
             </div>
             <div className="project-body">
               <span className="section-kicker">{p.category}</span>
@@ -218,7 +275,13 @@ export function PortfolioContent({ id }: { id: DestinationId }) {
                 </ul>
               </details>
               {p.url && (
-                <a href={p.url} target="_blank" rel="noreferrer">
+                <a
+                  className="external-link"
+                  href={p.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ display: "inline-block", marginTop: "14px" }}
+                >
                   View project ↗
                 </a>
               )}
