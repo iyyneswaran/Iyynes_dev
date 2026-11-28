@@ -438,12 +438,6 @@ export function PortfolioContent({ id }: { id: DestinationId }) {
           text: "GitHub / iyyneswaran",
           url: "https://github.com/iyyneswaran",
         },
-        // {
-        //   icon: "☎",
-        //   label: "SAY HELLO",
-        //   text: "+91 90425 24161",
-        //   url: "tel:+919042524161",
-        // },
       ].map((c) => (
         <a
           className="contact-item"
